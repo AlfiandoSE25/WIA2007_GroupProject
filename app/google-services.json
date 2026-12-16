@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "315844221208",
+    "project_id": "earthguardian-um",
+    "storage_bucket": "earthguardian-um.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:315844221208:android:1c88827bb9775f7103666d",
+        "android_client_info": {
+          "package_name": "com.um.earthguardianum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCySfxV9vHzzcPIoFKznnQLU2pWQrxMlGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
