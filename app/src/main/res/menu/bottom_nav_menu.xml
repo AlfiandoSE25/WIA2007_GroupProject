@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Tracker" />
+    <item
+        android:id="@+id/nav_rank"
+        android:icon="@drawable/ic_nav_rank"
+        android:title="Faculty Rank" />
+    <item
+        android:id="@+id/nav_quiz"
+        android:icon="@drawable/ic_nav_quiz"
+        android:title="Eco-Quiz" />
+    <item
+        android:id="@+id/nav_ai"
+        android:icon="@drawable/ic_nav_ai"
+        android:title="AI Coach" />
+</menu>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="eco_bg_light">#F4F8F5</color>
+    <color name="eco_card_bg">#FFFFFF</color>
+    <color name="eco_primary">#2E7D32</color>
+    <color name="eco_primary_light">#E8F5E9</color>
+    <color name="eco_accent">#43A047</color>
+    <color name="brand_green_dark">#1B5E20</color>
+    <color name="eco_text_dark">#1A2E22</color>
+    <color name="eco_text_muted">#5C7265</color>
+    <color name="input_stroke">#2E7D32</color>
 </resources>

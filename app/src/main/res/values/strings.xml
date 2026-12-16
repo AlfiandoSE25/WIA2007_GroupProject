@@ -1,3 +1,27 @@
 <resources>
-    <string name="app_name">EarthGuardianUM</string>
+    <string name="app_name">EarthGuardian UM</string>
+
+    <string-array name="um_faculties">
+        <item>Faculty of Computer Science &amp; Information Technology (FSKTM)</item>
+        <item>Faculty of Engineering (FK)</item>
+        <item>Faculty of Science (FS)</item>
+        <item>Faculty of Business &amp; Economics (FPE)</item>
+        <item>Faculty of Medicine (FOM)</item>
+        <item>Faculty of Law (FUU)</item>
+        <item>Faculty of Arts &amp; Social Sciences (FSSS)</item>
+        <item>Faculty of Education (FP)</item>
+        <item>Faculty of Languages &amp; Linguistics (FBL)</item>
+        <item>Faculty of Built Environment (FAB)</item>
+        <item>Faculty of Dentistry (FOD)</item>
+        <item>Faculty of Pharmacy (FOP)</item>
+        <item>Faculty of Creative Arts (FSK)</item>
+        <item>Academy of Islamic Studies (APIUM)</item>
+        <item>Academy of Malay Studies (APM)</item>
+    </string-array>
+
+    <string-array name="um_living_arrangements">
+        <item>On-Campus Residential College (Kolej Kediaman)</item>
+        <item>Off-Campus Rental (Pantai Dalam / PJ / Bangsar)</item>
+        <item>Commuting from Family Home</item>
+    </string-array>
 </resources>
