@@ -15,8 +15,8 @@ public class User {
     private String lastQuizDate;
 
     public User() {
-
         this.unlockedBadges = new ArrayList<>();
+        this.lastQuizDate = "";
     }
 
     public User(String uid, String name, String email, String faculty,
@@ -43,6 +43,10 @@ public class User {
 
     public String getFaculty() { return faculty; }
     public void setFaculty(String faculty) { this.faculty = faculty; }
+
+    // Alias for facultyName
+    public String getFacultyName() { return faculty; }
+    public void setFacultyName(String facultyName) { this.faculty = facultyName; }
 
     public String getLivingStatus() { return livingStatus; }
     public void setLivingStatus(String livingStatus) { this.livingStatus = livingStatus; }

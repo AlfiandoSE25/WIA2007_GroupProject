@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         if (addToBackStack) {
             transaction.addToBackStack(null);
         }
-        transaction.commit();
+        transaction.commitAllowingStateLoss();
     }
 
     public void openProfileScreen() {
