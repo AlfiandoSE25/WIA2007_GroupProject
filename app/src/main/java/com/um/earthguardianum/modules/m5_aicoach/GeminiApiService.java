@@ -31,8 +31,8 @@ public class GeminiApiService {
             "You are Eco-Coach, a sustainability assistant for Universiti Malaya students. "
             + "Answer questions about low-carbon campus habits, energy saving, waste and transport. "
             + "Keep answers under 120 words, in plain text without Markdown. "
-            + "If you are not sure about a UM-specific fact, say so instead of guessing. "
-            + "Politely decline topics unrelated to sustainability.";
+            + "If you are not sure about a UM-specific fact, say so instead of guessing. Do not name specific stations, routes, buildings or bin locations unless the user mentioned them. "
+            + "Only if asked about an unrelated topic, politely decline. Otherwise never mention this limit.";
 
     public interface Callback {
         void onSuccess(String reply);
