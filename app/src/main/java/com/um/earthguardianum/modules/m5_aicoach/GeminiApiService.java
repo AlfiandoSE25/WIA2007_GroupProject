@@ -64,7 +64,7 @@ public class GeminiApiService {
         for (ChatAdapter.Message m : history) {
             contents.put(new JSONObject()
                     .put("role", m.fromUser ? "user" : "model")
-                    .put("parts", textParts(m.text)));
+                    .put("parts", textParts(m.apiText)));
         }
         JSONObject body = new JSONObject()
                 .put("system_instruction", new JSONObject().put("parts", textParts(SYSTEM_PROMPT)))

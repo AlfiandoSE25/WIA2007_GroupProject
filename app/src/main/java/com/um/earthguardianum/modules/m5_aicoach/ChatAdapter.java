@@ -18,11 +18,17 @@ import java.util.List;
 public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.Holder> {
 
     public static class Message {
-        final String text;
+        final String text;      // shown on screen
+        final String apiText;   // sent to the AI
         final boolean fromUser;
 
         Message(String text, boolean fromUser) {
+            this(text, text, fromUser);
+        }
+
+        Message(String text, String apiText, boolean fromUser) {
             this.text = text;
+            this.apiText = apiText;
             this.fromUser = fromUser;
         }
     }

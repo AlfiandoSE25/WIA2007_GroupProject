@@ -21,7 +21,7 @@ import com.um.earthguardianum.R;
 import java.util.ArrayList;
 import java.util.List;
 
-/** FR 5.2: interactive AI sustainability assistant. */
+/** FR 5.1 to 5.3: personalised tips, AI assistant and faculty summary. */
 public class AiCoachFragment extends Fragment {
 
     private final List<ChatAdapter.Message> history = new ArrayList<>();
@@ -60,6 +60,10 @@ public class AiCoachFragment extends Fragment {
         bindPrompt(view, R.id.chip_energy, "How can I save energy in my room?");
         bindPrompt(view, R.id.chip_waste, "How can I reduce waste on campus?");
 
+        view.findViewById(R.id.chip_tips).setOnClickListener(v -> requestTips());
+
+        view.findViewById(R.id.chip_summary).setOnClickListener(v -> showFacultySummary());
+
         keepClearOfSystemBarsAndKeyboard(view);
     }
 
@@ -71,8 +75,54 @@ public class AiCoachFragment extends Fragment {
         String text = raw.trim();
         if (text.isEmpty() || waiting) return;
 
-        addMessage(new ChatAdapter.Message(text, true));
         input.setText("");
+        ask(new ChatAdapter.Message(text, true), text);
+    }
+
+    private void requestTips() {
+        if (waiting) return;
+        setWaiting(true);
+        new RecommendationService().buildPrompt(new RecommendationService.Callback() {
+            @Override
+            public void onReady(String prompt) {
+                if (!isAdded()) return;
+                ask(new ChatAdapter.Message("Give me my personalised tips", prompt, true), "");
+            }
+
+            @Override
+            public void onError(String message) {
+                if (!isAdded()) return;
+                setWaiting(false);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /** Numbers are calculated in the app, not by the AI, so they stay exact. */
+    private void showFacultySummary() {
+        if (waiting) return;
+        setWaiting(true);
+        new FacultyAnalyticsService().loadReport(new FacultyAnalyticsService.Callback() {
+            @Override
+            public void onReady(String report) {
+                if (!isAdded()) return;
+                setWaiting(false);
+                addMessage(new ChatAdapter.Message("Show the faculty summary", true));
+                addMessage(new ChatAdapter.Message(report, false));
+            }
+
+            @Override
+            public void onError(String message) {
+                if (!isAdded()) return;
+                setWaiting(false);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /** restoreText is put back in the input box if the request fails. */
+    private void ask(ChatAdapter.Message question, String restoreText) {
+        addMessage(question);
         setWaiting(true);
 
         gemini.send(history, new GeminiApiService.Callback() {
@@ -91,7 +141,7 @@ public class AiCoachFragment extends Fragment {
                 int last = history.size() - 1;
                 history.remove(last);
                 adapter.notifyItemRemoved(last);
-                input.setText(text);
+                input.setText(restoreText);
                 Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
             }
         });
