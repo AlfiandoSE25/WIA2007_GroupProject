@@ -31,6 +31,7 @@ public class AiCoachFragment extends Fragment {
     private EditText input;
     private View sendButton;
     private View typing;
+    private View emptyState;
     private boolean waiting;
 
     @Nullable
@@ -48,6 +49,8 @@ public class AiCoachFragment extends Fragment {
         input = view.findViewById(R.id.et_message);
         sendButton = view.findViewById(R.id.btn_send);
         typing = view.findViewById(R.id.tv_typing);
+        emptyState = view.findViewById(R.id.tv_empty);
+        updateEmptyState();
 
         adapter = new ChatAdapter(history);
         LinearLayoutManager manager = new LinearLayoutManager(requireContext());
@@ -141,6 +144,7 @@ public class AiCoachFragment extends Fragment {
                 int last = history.size() - 1;
                 history.remove(last);
                 adapter.notifyItemRemoved(last);
+                updateEmptyState();
                 input.setText(restoreText);
                 Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
             }
@@ -150,7 +154,12 @@ public class AiCoachFragment extends Fragment {
     private void addMessage(ChatAdapter.Message message) {
         history.add(message);
         adapter.notifyItemInserted(history.size() - 1);
+        updateEmptyState();
         list.scrollToPosition(history.size() - 1);
+    }
+
+    private void updateEmptyState() {
+        emptyState.setVisibility(history.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void setWaiting(boolean value) {

@@ -5,35 +5,83 @@
     android:background="@color/eco_bg_light"
     android:orientation="vertical">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:text="AI Eco-Coach"
-        android:textColor="@color/eco_text_dark"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+        android:background="@drawable/m5_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_chat"
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:contentDescription="Eco-Coach avatar"
+            android:src="@drawable/avatar_ai_coach" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI Eco-Coach"
+                android:textColor="@android:color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your low-carbon buddy at UM"
+                android:textColor="#E8F5E9"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingHorizontal="12dp" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_chat"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp" />
+
+        <TextView
+            android:id="@+id/tv_empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:padding="32dp"
+            android:text="🌱\nHi! I can help you cut your carbon footprint.\nTap a button below or ask me anything."
+            android:textColor="@color/eco_text_muted"
+            android:textSize="16sp" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tv_typing"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingHorizontal="16dp"
-        android:text="Eco-Coach is typing..."
+        android:text="🌿 Eco-Coach is thinking..."
         android:textColor="@color/eco_text_muted"
         android:visibility="gone" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipToPadding="false"
         android:paddingHorizontal="12dp"
         android:scrollbars="none">
 
@@ -47,9 +95,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
+                android:text="✨ My tips"
                 android:backgroundTint="@color/brand_green_dark"
-                android:text="My tips"
-                android:textColor="@android:color/white" />
+                android:textColor="@android:color/white"
+                android:textAllCaps="false" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/chip_summary"
@@ -57,8 +106,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="Faculty summary"
-                android:textColor="@color/eco_primary" />
+                android:text="📊 Faculty summary"
+                android:backgroundTint="@color/eco_card_bg"
+                android:textColor="@color/eco_primary"
+                android:textAllCaps="false" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/chip_transport"
@@ -66,24 +117,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="Transport"
-                android:textColor="@color/eco_primary" />
+                android:text="🚌 Transport"
+                android:backgroundTint="@color/eco_card_bg"
+                android:textColor="@color/eco_primary"
+                android:textAllCaps="false" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/chip_energy"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="Energy"
-                android:textColor="@color/eco_primary" />
+                android:text="💡 Energy"
+                android:backgroundTint="@color/eco_card_bg"
+                android:textColor="@color/eco_primary"
+                android:textAllCaps="false" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/chip_waste"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="Waste"
-                android:textColor="@color/eco_primary" />
+                android:text="♻️ Waste"
+                android:backgroundTint="@color/eco_card_bg"
+                android:textColor="@color/eco_primary"
+                android:textAllCaps="false" />
+
         </LinearLayout>
     </HorizontalScrollView>
 
@@ -100,21 +160,32 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:autofillHints=""
+            android:background="@drawable/m5_input"
             android:hint="Ask about sustainability at UM"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLength="500"
             android:maxLines="4"
             android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
             android:textColor="@color/eco_text_dark"
-            android:textColorHint="@color/eco_text_muted" />
+            android:textColorHint="@color/eco_text_muted"
+            android:textSize="15sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_send"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_marginStart="8dp"
             android:backgroundTint="@color/brand_green_dark"
-            android:text="Send"
-            android:textColor="@android:color/white" />
+            android:contentDescription="Send"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            android:padding="0dp"
+            android:text="➤"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            app:cornerRadius="28dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
     </LinearLayout>
 </LinearLayout>

@@ -64,8 +64,9 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.Holder> {
         params.gravity = m.fromUser ? Gravity.END : Gravity.START;
         holder.text.setLayoutParams(params);
 
-        holder.text.setBackgroundColor(ContextCompat.getColor(holder.text.getContext(),
-                m.fromUser ? R.color.eco_primary_light : R.color.eco_card_bg));
+        holder.text.setBackgroundResource(m.fromUser ? R.drawable.m5_bubble_user : R.drawable.m5_bubble_ai);
+        holder.text.setTextColor(ContextCompat.getColor(holder.text.getContext(),
+                m.fromUser ? android.R.color.white : R.color.eco_text_dark));
     }
 
     @Override
