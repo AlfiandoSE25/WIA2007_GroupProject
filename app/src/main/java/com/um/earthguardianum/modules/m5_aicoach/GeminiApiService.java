@@ -50,7 +50,7 @@ public class GeminiApiService {
                 String reply = request(snapshot);
                 mainThread.post(() -> callback.onSuccess(reply));
             } catch (IOException | JSONException e) {
-                mainThread.post(() -> callback.onError(e.getMessage()));
+                mainThread.post(() -> callback.onError(e instanceof java.net.UnknownHostException ? "No internet connection. Please try again." : e.getMessage()));
             }
         });
     }
