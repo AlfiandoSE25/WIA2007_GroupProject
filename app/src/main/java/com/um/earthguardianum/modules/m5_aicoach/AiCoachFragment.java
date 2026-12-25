@@ -1,6 +1,128 @@
 package com.um.earthguardianum.modules.m5_aicoach;
 
-import androidx.fragment.app.Fragment;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.um.earthguardianum.R;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** FR 5.2: interactive AI sustainability assistant. */
 public class AiCoachFragment extends Fragment {
+
+    private final List<ChatAdapter.Message> history = new ArrayList<>();
+    private GeminiApiService gemini;
+    private ChatAdapter adapter;
+    private RecyclerView list;
+    private EditText input;
+    private View sendButton;
+    private View typing;
+    private boolean waiting;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_ai_coach, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        gemini = new GeminiApiService();
+        waiting = false;
+        list = view.findViewById(R.id.rv_chat);
+        input = view.findViewById(R.id.et_message);
+        sendButton = view.findViewById(R.id.btn_send);
+        typing = view.findViewById(R.id.tv_typing);
+
+        adapter = new ChatAdapter(history);
+        LinearLayoutManager manager = new LinearLayoutManager(requireContext());
+        manager.setStackFromEnd(true);
+        list.setLayoutManager(manager);
+        list.setAdapter(adapter);
+
+        sendButton.setOnClickListener(v -> send(input.getText().toString()));
+        bindPrompt(view, R.id.chip_transport, "How can I commute around UM with less carbon?");
+        bindPrompt(view, R.id.chip_energy, "How can I save energy in my room?");
+        bindPrompt(view, R.id.chip_waste, "How can I reduce waste on campus?");
+
+        keepClearOfSystemBarsAndKeyboard(view);
+    }
+
+    private void bindPrompt(View root, int id, String question) {
+        root.findViewById(id).setOnClickListener(v -> send(question));
+    }
+
+    private void send(String raw) {
+        String text = raw.trim();
+        if (text.isEmpty() || waiting) return;
+
+        addMessage(new ChatAdapter.Message(text, true));
+        input.setText("");
+        setWaiting(true);
+
+        gemini.send(history, new GeminiApiService.Callback() {
+            @Override
+            public void onSuccess(String reply) {
+                if (!isAdded()) return;
+                setWaiting(false);
+                addMessage(new ChatAdapter.Message(reply, false));
+            }
+
+            @Override
+            public void onError(String message) {
+                if (!isAdded()) return;
+                setWaiting(false);
+                // Remove the unanswered question so the history stays user/model, user/model.
+                int last = history.size() - 1;
+                history.remove(last);
+                adapter.notifyItemRemoved(last);
+                input.setText(text);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void addMessage(ChatAdapter.Message message) {
+        history.add(message);
+        adapter.notifyItemInserted(history.size() - 1);
+        list.scrollToPosition(history.size() - 1);
+    }
+
+    private void setWaiting(boolean value) {
+        waiting = value;
+        sendButton.setEnabled(!value);
+        typing.setVisibility(value ? View.VISIBLE : View.GONE);
+    }
+
+    private void keepClearOfSystemBarsAndKeyboard(View root) {
+        int navHeight = Math.round(64 * getResources().getDisplayMetrics().density);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(0, bars.top, 0, Math.max(0, ime.bottom - navHeight));
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    @Override
+    public void onDestroyView() {
+        gemini.shutdown();
+        super.onDestroyView();
+    }
 }
