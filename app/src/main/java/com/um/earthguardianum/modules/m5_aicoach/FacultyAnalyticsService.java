@@ -3,6 +3,7 @@ package com.um.earthguardianum.modules.m5_aicoach;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.um.earthguardianum.core.services.FirebaseService;
+import com.um.earthguardianum.modules.m2_tracker.Co2Calculator.ActionType;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -26,6 +27,7 @@ public class FacultyAnalyticsService {
         final Set<String> students = new HashSet<>();
         int actions;
         double co2;
+        final int[] byType = new int[ActionType.values().length];
     }
 
     public void loadReport(Callback callback) {
@@ -59,6 +61,9 @@ public class FacultyAnalyticsService {
             totals.students.add(uid);
             totals.actions++;
             totals.co2 += co2 == null ? 0 : co2;
+            for (ActionType type : ActionType.values()) {
+                if (type.name().equals(log.getString("type"))) totals.byType[type.ordinal()]++;
+            }
         }
 
         StringBuilder report = new StringBuilder("Faculty sustainability summary (all time)\n");
@@ -71,6 +76,7 @@ public class FacultyAnalyticsService {
             }
             report.append(String.format(Locale.US, "\n%s\n%d students, %d actions, %.2f kg CO2 saved\n",
                     entry.getKey(), t.students.size(), t.actions, t.co2));
+            report.append(insight(t.byType));
         }
         if (hidden > 0) {
             report.append("\nHidden for privacy: ").append(hidden)
@@ -78,5 +84,20 @@ public class FacultyAnalyticsService {
         }
         if (byFaculty.isEmpty()) report.append("\nNo activity data yet.");
         return report.toString();
+    }
+
+    /** Planning insight: which action is logged most and least in this faculty. */
+    private static String insight(int[] counts) {
+        ActionType[] types = ActionType.values();
+        int most = 0;
+        int least = 0;
+        for (int i = 1; i < counts.length; i++) {
+            if (counts[i] > counts[most]) most = i;
+            if (counts[i] < counts[least]) least = i;
+        }
+        if (counts[most] == 0) return "Insight: no tracker actions yet.\n";
+        if (counts[most] == counts[least]) return "Insight: all categories are logged equally.\n";
+        return "Most logged: " + types[most].label + "\n"
+                + "Needs attention: " + types[least].label + " (" + counts[least] + " logs)\n";
     }
 }
