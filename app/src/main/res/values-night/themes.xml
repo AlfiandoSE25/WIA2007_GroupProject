@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.EarthGuardianUM" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- Same Material 3 base as the light theme, so widgets look the same in both modes. -->
+    <style name="Theme.EarthGuardianUM" parent="Base.Theme.EarthGuardianUM">
         <item name="colorPrimary">@color/eco_primary</item>
-        <item name="colorPrimaryVariant">@color/brand_green_dark</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSecondary">@color/eco_accent</item>
         <item name="android:windowBackground">@color/eco_bg_light</item>
