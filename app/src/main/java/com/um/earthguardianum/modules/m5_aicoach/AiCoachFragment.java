@@ -169,10 +169,11 @@ public class AiCoachFragment extends Fragment {
     }
 
     private void keepClearOfSystemBarsAndKeyboard(View root) {
-        int navHeight = Math.round(64 * getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            View nav = requireActivity().findViewById(R.id.bottom_navigation);
+            int navHeight = nav == null ? 0 : nav.getHeight();
             v.setPadding(0, bars.top, 0, Math.max(0, ime.bottom - navHeight));
             return insets;
         });
