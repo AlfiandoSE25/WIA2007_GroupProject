@@ -72,7 +72,9 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         v.findViewById(R.id.tileWaste).setOnClickListener(x -> openSheet(ActionType.RECYCLING.ordinal()));
 
         v.findViewById(R.id.btnProfile).setOnClickListener(x -> {
-
+            if (getActivity() instanceof com.um.earthguardianum.MainActivity) {
+                ((com.um.earthguardianum.MainActivity) getActivity()).openProfileScreen();
+            }
         });
 
         renderWeekBars(new double[7], -1);
