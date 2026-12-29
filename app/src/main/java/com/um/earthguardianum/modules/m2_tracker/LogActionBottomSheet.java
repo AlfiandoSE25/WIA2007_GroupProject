@@ -21,6 +21,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.label.ImageLabel;
 import com.google.mlkit.vision.label.ImageLabeler;
@@ -37,13 +39,11 @@ import java.util.Map;
 public class LogActionBottomSheet extends BottomSheetDialogFragment {
 
     public interface Listener {
-        /** Called after the action has been saved to Firestore. */
         void onActionLogged();
     }
 
     private static final String ARG_PRESET = "preset";
 
-    /** presetIndex = ActionType ordinal to preselect, or 0 for the default. */
     public static LogActionBottomSheet newInstance(int presetIndex) {
         LogActionBottomSheet sheet = new LogActionBottomSheet();
         Bundle args = new Bundle();
@@ -113,7 +113,6 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
         if (preset >= 0 && preset < types.length) spActionType.setSelection(preset);
         updateQuantityHint();
 
-        // If the person changes the action type after adding a photo, re-check the same photo.
         spActionType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -189,12 +188,15 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
         }
 
         ActionType type = selectedType();
+        double co2Saved = Co2Calculator.carbonSaved(type, qty);
+        int pointsEarned = Co2Calculator.ecoPoints(type);
+
         Map<String, Object> log = new HashMap<>();
         log.put("uid", user.getUid());
         log.put("type", type.name());
         log.put("quantity", qty);
-        log.put("co2Saved", Co2Calculator.carbonSaved(type, qty));
-        log.put("points", Co2Calculator.ecoPoints(type));
+        log.put("co2Saved", co2Saved);
+        log.put("points", pointsEarned);
         log.put("verified", true);
         log.put("timestamp", Timestamp.now());
 
@@ -204,10 +206,23 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
         FirebaseService.getInstance().getActivityLogsCollection()
                 .add(log)
                 .addOnSuccessListener(ref -> {
-                    if (getParentFragment() instanceof Listener) {
-                        ((Listener) getParentFragment()).onActionLogged();
-                    }
-                    if (isAdded()) dismiss();
+                    // Update semua kemungkinan field poin & CO2 di dokumen user agar sinkron dengan LeaderboardFragment
+                    FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(user.getUid())
+                            .update(
+                                    "ecoPoints", FieldValue.increment(pointsEarned),
+                                    "totalEcoPoints", FieldValue.increment(pointsEarned),
+                                    "totalPoints", FieldValue.increment(pointsEarned),
+                                    "totalCo2Saved", FieldValue.increment(co2Saved),
+                                    "co2Saved", FieldValue.increment(co2Saved)
+                            )
+                            .addOnCompleteListener(task -> {
+                                if (getParentFragment() instanceof Listener) {
+                                    ((Listener) getParentFragment()).onActionLogged();
+                                }
+                                if (isAdded()) dismiss();
+                            });
                 })
                 .addOnFailureListener(e -> {
                     if (!isAdded()) return;
