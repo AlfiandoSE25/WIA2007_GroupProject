@@ -21,6 +21,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.label.ImageLabel;
 import com.google.mlkit.vision.label.ImageLabeler;
@@ -189,12 +192,15 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
         }
 
         ActionType type = selectedType();
+        double co2Saved = Co2Calculator.carbonSaved(type, qty);
+        int points = Co2Calculator.ecoPoints(type);
+
         Map<String, Object> log = new HashMap<>();
         log.put("uid", user.getUid());
         log.put("type", type.name());
         log.put("quantity", qty);
-        log.put("co2Saved", Co2Calculator.carbonSaved(type, qty));
-        log.put("points", Co2Calculator.ecoPoints(type));
+        log.put("co2Saved", co2Saved);
+        log.put("points", points);
         log.put("verified", true);
         log.put("timestamp", Timestamp.now());
 
@@ -204,10 +210,28 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
         FirebaseService.getInstance().getActivityLogsCollection()
                 .add(log)
                 .addOnSuccessListener(ref -> {
-                    if (getParentFragment() instanceof Listener) {
-                        ((Listener) getParentFragment()).onActionLogged();
-                    }
-                    if (isAdded()) dismiss();
+                    // Increment ecoPoints & totalCo2Saved di users/{uid}
+                    Map<String, Object> updates = new HashMap<>();
+                    updates.put("ecoPoints", FieldValue.increment(points));
+                    updates.put("totalCo2Saved", FieldValue.increment(co2Saved));
+
+                    FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(user.getUid())
+                            .set(updates, SetOptions.merge())
+                            .addOnSuccessListener(unused -> {
+                                if (getParentFragment() instanceof Listener) {
+                                    ((Listener) getParentFragment()).onActionLogged();
+                                }
+                                if (isAdded()) dismiss();
+                            })
+                            .addOnFailureListener(e -> {
+                                if (!isAdded()) return;
+                                btnSubmit.setEnabled(true);
+                                btnSubmit.setText("Submit");
+                                Toast.makeText(requireContext(), "Points update failed: " + e.getMessage(),
+                                        Toast.LENGTH_LONG).show();
+                            });
                 })
                 .addOnFailureListener(e -> {
                     if (!isAdded()) return;
