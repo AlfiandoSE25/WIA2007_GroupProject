@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/drawer_home"
+            android:icon="@drawable/ic_nav_home"
+            android:title="Tracker (Home)" />
+        <item
+            android:id="@+id/drawer_rank"
+            android:icon="@drawable/ic_nav_rank"
+            android:title="Faculty Rank" />
+        <item
+            android:id="@+id/drawer_quiz"
+            android:icon="@drawable/ic_nav_quiz"
+            android:title="Eco-Quiz" />
+        <item
+            android:id="@+id/drawer_ai"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="AI Coach" />
+        <item
+            android:id="@+id/drawer_profile"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="Profile" />
+    </group>
+
+    <item android:title="Account">
+        <menu>
+            <item
+                android:id="@+id/drawer_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Log Out" />
+        </menu>
+    </item>
+
+</menu>

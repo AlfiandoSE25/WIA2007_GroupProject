@@ -1,8 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.EarthGuardianUM" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">#2E7D32</item>
+        <item name="colorPrimaryVariant">#1B5E20</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">#2BB673</item>
+        <item name="colorSecondaryContainer">#D7F3E3</item>
+        <item name="colorOnSecondaryContainer">#1B5E20</item>
+        <item name="android:statusBarColor">#1B5E20</item>
     </style>
 
     <style name="Theme.EarthGuardianUM" parent="Base.Theme.EarthGuardianUM" />

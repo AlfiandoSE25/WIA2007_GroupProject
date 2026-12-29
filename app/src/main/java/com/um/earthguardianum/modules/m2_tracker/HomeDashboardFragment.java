@@ -15,6 +15,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.um.earthguardianum.R;
 import com.um.earthguardianum.core.services.FirebaseService;
@@ -114,6 +115,26 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         FirebaseUser user = FirebaseService.getInstance().getAuth().getCurrentUser();
         if (user == null) return;
 
+        // 1. Ambil total poin & CO2 langsung dari dokumen users/{uid} agar sama dengan Leaderboard
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(user.getUid())
+                .get()
+                .addOnSuccessListener(userDoc -> {
+                    if (!isAdded() || !userDoc.exists()) return;
+                    Long ecoPts = userDoc.getLong("ecoPoints");
+                    Double totalCo2Doc = userDoc.getDouble("totalCo2Saved");
+                    if (totalCo2Doc == null) totalCo2Doc = userDoc.getDouble("co2Saved");
+
+                    if (ecoPts != null) {
+                        tvTotalPoints.setText(String.valueOf(ecoPts));
+                    }
+                    if (totalCo2Doc != null) {
+                        tvTotalCo2.setText(String.format(Locale.getDefault(), "%.2f kg CO₂ saved", totalCo2Doc));
+                    }
+                });
+
+        // 2. Ambil riwayat activity_logs untuk grafik mingguan & recent list
         FirebaseService.getInstance().getActivityLogsCollection()
                 .whereEqualTo("uid", user.getUid())
                 .get()
@@ -129,7 +150,6 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
     }
 
     private void render(QuerySnapshot snap) {
-        // Week starts on Monday
         Calendar cal = Calendar.getInstance();
         cal.setFirstDayOfWeek(Calendar.MONDAY);
         cal.set(Calendar.HOUR_OF_DAY, 0);
@@ -141,8 +161,7 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         long weekStart = cal.getTimeInMillis();
         int todayIndex = (int) ((todayStart - weekStart) / DAY_MS);
 
-        int totalPoints = 0, todayPoints = 0;
-        double totalCo2 = 0;
+        int todayPoints = 0;
         double[] weekCo2 = new double[7];
         List<Entry> entries = new ArrayList<>();
 
@@ -163,9 +182,6 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
             e.time = ts != null ? ts.toDate() : new Date(0);
             entries.add(e);
 
-            totalPoints += e.points;
-            totalCo2 += e.co2;
-
             long t = e.time.getTime();
             if (t >= todayStart) todayPoints += e.points;
             if (t >= weekStart && t < weekStart + 7 * DAY_MS) {
@@ -178,8 +194,6 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         for (double d : weekCo2) weekTotal += d;
         int pct = (int) Math.min(100, Math.round(weekTotal / WEEKLY_GOAL_KG * 100));
 
-        tvTotalPoints.setText(String.valueOf(totalPoints));
-        tvTotalCo2.setText(String.format(Locale.getDefault(), "%.2f kg CO₂ saved", totalCo2));
         tvTodayPoints.setText("+" + todayPoints + " today");
         tvWeeklyGoal.setText(String.format(Locale.getDefault(),
                 "%.2f / %.1f kg CO₂ (%d%%)", weekTotal, WEEKLY_GOAL_KG, pct));
