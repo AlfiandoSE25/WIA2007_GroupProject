@@ -8,6 +8,8 @@ import android.view.View;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
@@ -65,6 +67,13 @@ public class MainActivity extends AppCompatActivity {
                 // Keyboard sudah tertutup
                 bottomNav.setVisibility(View.VISIBLE);
             }
+        });
+
+        // Keep the toolbar (and its burger icon) below the status bar
+        ViewCompat.setOnApplyWindowInsetsListener(toolbar, (view, insets) -> {
+            int statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            view.setPadding(view.getPaddingLeft(), statusBar, view.getPaddingRight(), view.getPaddingBottom());
+            return insets;
         });
 
         // Setup Toolbar & Burger Icon
