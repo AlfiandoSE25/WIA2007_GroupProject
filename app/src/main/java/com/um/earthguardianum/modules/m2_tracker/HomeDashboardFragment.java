@@ -16,6 +16,7 @@ import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.um.earthguardianum.R;
 import com.um.earthguardianum.core.services.FirebaseService;
@@ -39,6 +40,8 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
             tvWeeklyGoal, tvEmptyRecent;
     private LinearProgressIndicator progressWeekly;
     private LinearLayout layoutWeekBars, layoutRecent;
+
+    private ListenerRegistration userDocListener;
 
     private static class Entry {
         ActionType type;
@@ -79,6 +82,7 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         });
 
         renderWeekBars(new double[7], -1);
+        listenUserStats();
         loadLogs();
     }
 
@@ -86,6 +90,15 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
     public void onResume() {
         super.onResume();
         if (getView() != null) loadLogs();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (userDocListener != null) {
+            userDocListener.remove();
+            userDocListener = null;
+        }
     }
 
     @Override
@@ -111,17 +124,20 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
         tvGreeting.setText("Hi, " + name + " 👋");
     }
 
-    private void loadLogs() {
+    // Real-time listener untuk total ecoPoints & CO2 dari dokumen users/{uid}
+    private void listenUserStats() {
         FirebaseUser user = FirebaseService.getInstance().getAuth().getCurrentUser();
         if (user == null) return;
 
-        // 1. Ambil total poin & CO2 langsung dari dokumen users/{uid} agar sama dengan Leaderboard
-        FirebaseFirestore.getInstance()
+        if (userDocListener != null) {
+            userDocListener.remove();
+        }
+
+        userDocListener = FirebaseFirestore.getInstance()
                 .collection("users")
                 .document(user.getUid())
-                .get()
-                .addOnSuccessListener(userDoc -> {
-                    if (!isAdded() || !userDoc.exists()) return;
+                .addSnapshotListener((userDoc, e) -> {
+                    if (!isAdded() || e != null || userDoc == null || !userDoc.exists()) return;
                     Long ecoPts = userDoc.getLong("ecoPoints");
                     Double totalCo2Doc = userDoc.getDouble("totalCo2Saved");
                     if (totalCo2Doc == null) totalCo2Doc = userDoc.getDouble("co2Saved");
@@ -133,8 +149,12 @@ public class HomeDashboardFragment extends Fragment implements LogActionBottomSh
                         tvTotalCo2.setText(String.format(Locale.getDefault(), "%.2f kg CO₂ saved", totalCo2Doc));
                     }
                 });
+    }
 
-        // 2. Ambil riwayat activity_logs untuk grafik mingguan & recent list
+    private void loadLogs() {
+        FirebaseUser user = FirebaseService.getInstance().getAuth().getCurrentUser();
+        if (user == null) return;
+
         FirebaseService.getInstance().getActivityLogsCollection()
                 .whereEqualTo("uid", user.getUid())
                 .get()
