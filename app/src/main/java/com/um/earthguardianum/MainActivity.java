@@ -1,6 +1,7 @@
 package com.um.earthguardianum;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
 
@@ -49,6 +50,22 @@ public class MainActivity extends AppCompatActivity {
         navigationView = findViewById(R.id.navigation_view);
         toolbar = findViewById(R.id.toolbar);
         bottomNav = findViewById(R.id.bottom_navigation);
+
+        // Sembunyikan BottomNavigationView otomatis saat keyboard benar-benar terbuka
+        drawerLayout.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            Rect r = new Rect();
+            drawerLayout.getWindowVisibleDisplayFrame(r);
+            int screenHeight = drawerLayout.getRootView().getHeight();
+            int keypadHeight = screenHeight - r.bottom;
+
+            if (keypadHeight > screenHeight * 0.15) {
+                // Keyboard sedang terbuka
+                bottomNav.setVisibility(View.GONE);
+            } else {
+                // Keyboard sudah tertutup
+                bottomNav.setVisibility(View.VISIBLE);
+            }
+        });
 
         // Setup Toolbar & Burger Icon
         setSupportActionBar(toolbar);
