@@ -155,13 +155,13 @@ public class LogActionBottomSheet extends BottomSheetDialogFragment {
                     for (ImageLabel label : labels) {
                         if (Co2Calculator.labelMatches(selected, label.getText())) {
                             verified = true;
-                            tvVerifyResult.setTextColor(0xFF2E7D32);
+                            tvVerifyResult.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_primary));
                             tvVerifyResult.setText("Verified: looks like \"" + label.getText() + "\"");
                             btnSubmit.setEnabled(true);
                             return;
                         }
                     }
-                    tvVerifyResult.setTextColor(0xFFC62828);
+                    tvVerifyResult.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_error));
                     tvVerifyResult.setText("Photo doesn't match \"" + selected.label + "\". Try another photo.");
                 })
                 .addOnFailureListener(e -> {

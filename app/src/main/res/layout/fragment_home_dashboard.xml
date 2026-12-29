@@ -145,7 +145,7 @@
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:layout_marginTop="16dp"
-            android:backgroundTint="#26A69A"
+            android:backgroundTint="@color/eco_header"
             android:letterSpacing="0.05"
             android:text="📷  Log &amp; AI-verify eco-action"
             android:textColor="#FFFFFF"
@@ -319,7 +319,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:indeterminate="false"
-                    app:indicatorColor="#2BB673"
+                    app:indicatorColor="@color/eco_primary"
                     app:trackColor="#26808080"
                     app:trackCornerRadius="6dp"
                     app:trackThickness="10dp" />

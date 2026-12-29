@@ -57,7 +57,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:background="#E8F5E9"
+                        android:background="@color/eco_primary_light"
                         android:paddingHorizontal="6dp"
                         android:paddingVertical="1dp"
                         android:text="WEEKLY"
@@ -80,7 +80,7 @@
                 android:id="@+id/tv_challenge_reward"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="#E8F5E9"
+                android:background="@color/eco_primary_light"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="4dp"
                 android:text="+50 Pts"
@@ -104,7 +104,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="⏱️ 2d 14h remaining"
-                android:textColor="#E65100"
+                android:textColor="@color/eco_warning"
                 android:textSize="11.5sp"
                 android:textStyle="bold" />
 
@@ -124,7 +124,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             app:indicatorColor="@color/eco_primary"
-            app:trackColor="#E0E0E0"
+            app:trackColor="@color/eco_outline"
             app:trackCornerRadius="4dp"
             app:trackThickness="8dp" />
 

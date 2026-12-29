@@ -147,13 +147,13 @@ public class LeaderboardFragment extends Fragment {
 
     private void updateTabButtonStyle(MaterialButton button, boolean selected) {
         if (selected) {
-            button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
+            button.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_header)));
             button.setTextColor(Color.WHITE);
             button.setStrokeWidth(0);
         } else {
-            button.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-            button.setTextColor(Color.parseColor("#1A2E22"));
-            button.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#E8F5E9")));
+            button.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_card_bg)));
+            button.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_text_dark));
+            button.setStrokeColor(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_outline)));
             button.setStrokeWidth(2);
         }
     }
@@ -335,7 +335,7 @@ public class LeaderboardFragment extends Fragment {
     private void showSnackbar(String message) {
         if (getView() != null) {
             Snackbar.make(getView(), message, Snackbar.LENGTH_LONG)
-                    .setBackgroundTint(Color.parseColor("#1B5E20"))
+                    .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_header_dark))
                     .setTextColor(Color.WHITE)
                     .show();
         } else if (getContext() != null) {

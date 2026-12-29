@@ -51,11 +51,11 @@ public class FacultyRankAdapter extends RecyclerView.Adapter<FacultyRankAdapter.
         boolean isUserFac = userFacultyName.equalsIgnoreCase(item.getFacultyName());
         if (isUserFac) {
             holder.tvYourFacultyTag.setVisibility(View.VISIBLE);
-            holder.cardFacultyRank.setStrokeColor(Color.parseColor("#43A047"));
+            holder.cardFacultyRank.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_accent));
             holder.cardFacultyRank.setStrokeWidth(4);
         } else {
             holder.tvYourFacultyTag.setVisibility(View.GONE);
-            holder.cardFacultyRank.setStrokeColor(Color.parseColor("#E8F5E9"));
+            holder.cardFacultyRank.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary_light));
             holder.cardFacultyRank.setStrokeWidth(2);
         }
 

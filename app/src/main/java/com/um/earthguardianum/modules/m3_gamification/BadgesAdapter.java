@@ -46,19 +46,19 @@ public class BadgesAdapter extends RecyclerView.Adapter<BadgesAdapter.ViewHolder
 
         if (badge.isUnlocked()) {
             holder.tvBadgeStatus.setText("✅ Unlocked");
-            holder.tvBadgeStatus.setTextColor(Color.parseColor("#2E7D32"));
+            holder.tvBadgeStatus.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary));
             holder.ivBadgeLock.setVisibility(View.GONE);
             holder.ivBadgeIcon.setColorFilter(null);
-            holder.cardBadge.setStrokeColor(Color.parseColor("#43A047"));
+            holder.cardBadge.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_accent));
         } else {
             holder.tvBadgeStatus.setText("🔒 Locked");
-            holder.tvBadgeStatus.setTextColor(Color.parseColor("#757575"));
+            holder.tvBadgeStatus.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_text_muted));
             holder.ivBadgeLock.setVisibility(View.VISIBLE);
 
             ColorMatrix matrix = new ColorMatrix();
             matrix.setSaturation(0f);
             holder.ivBadgeIcon.setColorFilter(new ColorMatrixColorFilter(matrix));
-            holder.cardBadge.setStrokeColor(Color.parseColor("#E0E0E0"));
+            holder.cardBadge.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_outline));
         }
     }
 

@@ -285,9 +285,9 @@ public class QuizEducationFragment extends Fragment {
     }
 
     private void resetButtonStyle(MaterialButton btn) {
-        btn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-        btn.setTextColor(Color.parseColor("#1A2E22"));
-        btn.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#CCCCCC")));
+        btn.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_card_bg)));
+        btn.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_text_dark));
+        btn.setStrokeColor(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_outline)));
         btn.setStrokeWidth(2);
     }
 
@@ -312,20 +312,20 @@ public class QuizEducationFragment extends Fragment {
         if (selectedIndex == correctIndex) {
             correctCount++;
             MaterialButton correctBtn = optionButtons.get(selectedIndex);
-            correctBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
+            correctBtn.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_header)));
             correctBtn.setTextColor(Color.WHITE);
             correctBtn.setStrokeWidth(0);
             correctBtn.setText(correctBtn.getText() + "  ✅");
         } else {
             MaterialButton wrongBtn = optionButtons.get(selectedIndex);
-            wrongBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#D32F2F")));
+            wrongBtn.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_error_fill)));
             wrongBtn.setTextColor(Color.WHITE);
             wrongBtn.setStrokeWidth(0);
             wrongBtn.setText(wrongBtn.getText() + "  ❌");
 
             if (correctIndex >= 0 && correctIndex < optionButtons.size()) {
                 MaterialButton correctBtn = optionButtons.get(correctIndex);
-                correctBtn.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
+                correctBtn.setBackgroundTintList(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), com.um.earthguardianum.R.color.eco_header)));
                 correctBtn.setTextColor(Color.WHITE);
                 correctBtn.setStrokeWidth(0);
                 correctBtn.setText(correctBtn.getText() + "  ✅");

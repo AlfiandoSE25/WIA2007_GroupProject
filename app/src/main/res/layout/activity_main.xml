@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            android:background="#2E7D32"
+            android:background="@color/eco_header"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
             app:title="EarthGuardian UM"
             app:titleTextColor="@android:color/white" />
@@ -40,7 +40,7 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:itemIconTint="#2E7D32"
+        app:itemIconTint="@color/eco_primary"
         app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

@@ -16,7 +16,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/eco_primary"
+            android:background="@color/eco_header"
             android:orientation="vertical"
             android:padding="20dp">
 
@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Swipe cards for UM sustainability tips &amp; complete daily quiz for bonus Eco-Points"
-                android:textColor="#D0F8CE"
+                android:textColor="@color/eco_on_header_muted"
                 android:textSize="12.5sp" />
         </LinearLayout>
 
@@ -78,7 +78,7 @@
                 android:id="@+id/tv_card_page_indicator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="#E8F5E9"
+                android:background="@color/eco_primary_light"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="3dp"
                 android:text="1 / 5"
@@ -106,7 +106,7 @@
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/vp_education_cards"
             android:layout_width="match_parent"
-            android:layout_height="240dp"
+            android:layout_height="270dp"
             android:layout_marginTop="4dp" />
 
         <!-- Section 2: Daily Interactive Quiz -->
@@ -139,11 +139,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="#FFF3E0"
+                    android:background="@color/eco_warning_bg"
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="3dp"
                     android:text="Bonus: Up to +40 Pts"
-                    android:textColor="#E65100"
+                    android:textColor="@color/eco_warning"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -246,7 +246,7 @@
                             android:id="@+id/tv_quiz_category_tag"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="#E8F5E9"
+                            android:background="@color/eco_primary_light"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="3dp"
                             android:text="SDG 13 Action"
@@ -276,7 +276,7 @@
                         android:layout_marginTop="8dp"
                         android:progress="33"
                         app:indicatorColor="@color/eco_primary"
-                        app:trackColor="#E0E0E0"
+                        app:trackColor="@color/eco_outline"
                         app:trackCornerRadius="4dp"
                         app:trackThickness="6dp" />
 
@@ -312,7 +312,7 @@
                             android:textColor="@color/eco_text_dark"
                             android:textSize="13.5sp"
                             app:cornerRadius="10dp"
-                            app:strokeColor="#CCCCCC" />
+                            app:strokeColor="@color/eco_outline" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_option_2"
@@ -328,7 +328,7 @@
                             android:textColor="@color/eco_text_dark"
                             android:textSize="13.5sp"
                             app:cornerRadius="10dp"
-                            app:strokeColor="#CCCCCC" />
+                            app:strokeColor="@color/eco_outline" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_option_3"
@@ -344,7 +344,7 @@
                             android:textColor="@color/eco_text_dark"
                             android:textSize="13.5sp"
                             app:cornerRadius="10dp"
-                            app:strokeColor="#CCCCCC" />
+                            app:strokeColor="@color/eco_outline" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_option_4"
@@ -360,7 +360,7 @@
                             android:textColor="@color/eco_text_dark"
                             android:textSize="13.5sp"
                             app:cornerRadius="10dp"
-                            app:strokeColor="#CCCCCC" />
+                            app:strokeColor="@color/eco_outline" />
                     </LinearLayout>
 
                     <!-- Instant Explanation Card -->
@@ -370,7 +370,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:visibility="gone"
-                        app:cardBackgroundColor="#F1F8E9"
+                        app:cardBackgroundColor="@color/eco_primary_light"
                         app:cardCornerRadius="10dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/eco_primary_light"

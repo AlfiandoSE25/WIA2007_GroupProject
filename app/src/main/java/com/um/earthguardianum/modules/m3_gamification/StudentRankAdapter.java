@@ -69,11 +69,11 @@ public class StudentRankAdapter extends RecyclerView.Adapter<StudentRankAdapter.
 
         if (item.isCurrentUser()) {
             holder.tvYouTag.setVisibility(View.VISIBLE);
-            holder.cardStudentRank.setStrokeColor(Color.parseColor("#43A047"));
+            holder.cardStudentRank.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_accent));
             holder.cardStudentRank.setStrokeWidth(3);
         } else {
             holder.tvYouTag.setVisibility(View.GONE);
-            holder.cardStudentRank.setStrokeColor(Color.parseColor("#E8F5E9"));
+            holder.cardStudentRank.setStrokeColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary_light));
             holder.cardStudentRank.setStrokeWidth(1);
         }
     }

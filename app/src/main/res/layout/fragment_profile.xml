@@ -198,7 +198,7 @@
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
-                    app:backgroundTint="@color/brand_green_dark"
+                    app:backgroundTint="@color/eco_header"
                     app:cornerRadius="12dp" />
 
             </LinearLayout>
@@ -212,10 +212,10 @@
             android:layout_marginTop="18dp"
             android:text="Sign Out"
             android:textAllCaps="false"
-            android:textColor="#D32F2F"
+            android:textColor="@color/eco_error"
             android:textStyle="bold"
             app:cornerRadius="12dp"
-            app:strokeColor="#D32F2F" />
+            app:strokeColor="@color/eco_error" />
 
     </LinearLayout>
 </ScrollView>

@@ -65,7 +65,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:background="#E8F5E9"
+                    android:background="@color/eco_primary_light"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="1dp"
                     android:text="YOU"

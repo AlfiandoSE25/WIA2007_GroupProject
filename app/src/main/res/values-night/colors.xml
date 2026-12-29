@@ -9,4 +9,13 @@
     <color name="eco_text_dark">#E8F5E9</color>
     <color name="eco_text_muted">#A5D6A7</color>
     <color name="input_stroke">#66BB6A</color>
+    <color name="eco_header">#2E7D32</color>
+    <color name="eco_header_dark">#1B5E20</color>
+    <color name="eco_on_header">#FFFFFF</color>
+    <color name="eco_on_header_muted">#D0F8CE</color>
+    <color name="eco_outline">#3A4A3F</color>
+    <color name="eco_warning">#FFB74D</color>
+    <color name="eco_warning_bg">#3A2A14</color>
+    <color name="eco_error">#EF9A9A</color>
+    <color name="eco_error_fill">#C62828</color>
 </resources>

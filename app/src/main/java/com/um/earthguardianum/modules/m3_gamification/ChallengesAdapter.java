@@ -79,17 +79,17 @@ public class ChallengesAdapter extends RecyclerView.Adapter<ChallengesAdapter.Vi
 
         if (challenge.isCompleted()) {
             holder.tvProgressText.setText("✅ Completed");
-            holder.tvProgressText.setTextColor(Color.parseColor("#2E7D32"));
+            holder.tvProgressText.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary));
             holder.btnAction.setText("✅ Completed");
             holder.btnAction.setEnabled(false);
-            holder.btnAction.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
-            holder.btnAction.setTextColor(Color.parseColor("#2E7D32"));
+            holder.btnAction.setStrokeColor(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary)));
+            holder.btnAction.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary));
         } else {
-            holder.tvProgressText.setTextColor(Color.parseColor("#1A2E22"));
+            holder.tvProgressText.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_text_dark));
             holder.btnAction.setText("+1 Log Progress");
             holder.btnAction.setEnabled(true);
-            holder.btnAction.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
-            holder.btnAction.setTextColor(Color.parseColor("#2E7D32"));
+            holder.btnAction.setStrokeColor(ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary)));
+            holder.btnAction.setTextColor(androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), com.um.earthguardianum.R.color.eco_primary));
 
             holder.btnAction.setOnClickListener(v -> {
                 if (actionListener != null) {
